@@ -43,7 +43,11 @@ export function CardBack({
       )}
       <div className={styles.side}>
         <p className={styles.save}>{card.saveAs}</p>
-        <p className={styles.address}>{url.replace(/^https?:\/\//, '')}</p>
+        {/* 도메인이 길면 가운데를 줄이고 앞면마다 다른 끝은 남긴다. */}
+        <p className={styles.address}>
+          <span>{origin.replace(/^https?:\/\//, '')}</span>
+          <span>{card.path}</span>
+        </p>
         <div className={styles.buttons}>
           {handing ? (
             <>

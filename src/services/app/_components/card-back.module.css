@@ -28,10 +28,14 @@
   letter-spacing: -0.02em;
 }
 .address {
-  overflow: hidden;
+  display: flex;
+  justify-content: center;
   color: var(--card-quiet);
-  text-overflow: ellipsis;
   white-space: nowrap;
+}
+.address span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .buttons {
   display: grid;
@@ -89,6 +93,12 @@
   }
   .save {
     font-size: 1.5em;
+  }
+  .address {
+    justify-content: flex-start;
+  }
+  .side {
+    min-width: 0;
   }
   .buttons {
     max-width: 17em;
