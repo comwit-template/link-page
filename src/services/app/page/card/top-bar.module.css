@@ -1,0 +1,65 @@
+.bar {
+  z-index: 30;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--bar);
+  padding: 0 max(22px, calc((100vw - var(--wide)) / 2));
+  font-size: 14.5px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.choices {
+  display: flex;
+  gap: 4px;
+  margin-left: -8px;
+}
+.choices a,
+.hand {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 8px;
+}
+.choices a {
+  color: var(--desk-quiet);
+}
+.choices a[aria-current] {
+  color: var(--card-ink);
+  font-weight: 680;
+}
+.hand {
+  margin-right: -8px;
+  margin-left: auto;
+  font-weight: 680;
+}
+.hand::before {
+  content: "";
+  width: 13px;
+  height: 8px;
+  margin-right: 7px;
+  border-bottom: 3px solid var(--card-edge, #e2421c);
+  background: var(--sheet);
+  box-shadow: 0 1px 2px rgb(66 36 20 / 0.35);
+}
+@media (min-width: 700px) {
+  .bar {
+    padding-inline: 44px;
+    font-size: 15px;
+  }
+}
+@media (max-height: 560px) and (max-width: 699px) {
+  .bar {
+    padding-inline: 22px;
+    font-size: 13.5px;
+  }
+}
+@media (hover: hover) {
+  .choices a:hover,
+  .hand:hover {
+    color: var(--card-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+}

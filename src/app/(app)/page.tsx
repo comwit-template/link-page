@@ -1,11 +1,13 @@
-/**
- * Main page route
- *
- * TODO: When user makes their first request, replace this import with:
- * import HomePage from '@/lib/pages/home'
- */
-import FirstScreen from '@/services/app/page/first-screen'
+import type { Metadata } from 'next'
+import { connection } from 'next/server'
+import CardScreen from '@/services/app/page/card'
+import { cardMetadata } from '@/services/app/page/card/metadata'
+
+export async function generateMetadata(): Promise<Metadata> {
+  await connection()
+  return cardMetadata('')
+}
 
 export default function Page() {
-  return <FirstScreen />
+  return <CardScreen />
 }

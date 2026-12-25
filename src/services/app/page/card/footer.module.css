@@ -1,0 +1,27 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  align-items: center;
+  padding: 14px 24px calc(26px + env(safe-area-inset-bottom));
+  font-size: 13px;
+  color: var(--desk-quiet);
+  word-break: keep-all;
+}
+.footer a {
+  padding-block: 12px;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.sample {
+  flex-basis: 100%;
+}
+@media (min-width: 700px) {
+  .footer {
+    padding-inline: 44px;
+  }
+  .sample {
+    flex-basis: auto;
+    margin-left: auto;
+  }
+}

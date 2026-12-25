@@ -1,0 +1,275 @@
+/* 두꺼운 면지 명함. 종이, 옆면, 그림자, 눌린 글씨가 모두 여기 있다. */
+
+.card {
+  --thick: 6px;
+  position: relative;
+  aspect-ratio: 5 / 9;
+  color: var(--card-ink);
+}
+.card[data-type="clarendon"] {
+  --press-font: var(--font-clarendon);
+  --press-weight: 640;
+  --press-track: -0.045em;
+}
+.card[data-type="gothic"] {
+  --press-font: var(--font-pretendard), sans-serif;
+  --press-weight: 800;
+  --press-track: -0.05em;
+}
+.card[data-type="typewriter"] {
+  --press-font: var(--font-typewriter);
+  --press-weight: 700;
+  --press-track: -0.06em;
+}
+
+.turn {
+  position: absolute;
+  inset: 0;
+  transition: transform 720ms cubic-bezier(0.3, 0.05, 0.15, 1);
+}
+.card[data-deep="true"] {
+  perspective: 1800px;
+}
+.card[data-deep="true"] .turn {
+  transform-style: preserve-3d;
+}
+.card[data-turned="true"] .turn {
+  transform: rotateY(180deg);
+}
+/* 뒤집는 동안 보이는 양옆의 두께. 1px 안쪽에 두어야 멈춰 있을 때 앞면 뒤로 숨는다. */
+.card[data-deep="true"] .turn::before,
+.card[data-deep="true"] .turn::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 1px;
+  width: var(--thick);
+  background: var(--edge);
+  transform: rotateY(90deg);
+  transform-origin: left;
+}
+/* 다 뒤집힌 뒤에는 옆이 보이지 않는다. 다시 뒤집기 시작하면 바로 나타난다. */
+.card[data-turned="true"] .turn::before,
+.card[data-turned="true"] .turn::after {
+  opacity: 0;
+  transition: opacity 0s 640ms;
+}
+.card[data-deep="true"] .turn::after {
+  right: 1px;
+  left: auto;
+  transform: rotateY(-90deg);
+  transform-origin: right;
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--sheet) url("/site/paper.webp") center / cover;
+}
+.card[data-deep="true"] :is(.front, .back) {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+}
+/* 위에서 비스듬히 보이는 아래 옆면. */
+.front::after,
+.back::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--thick);
+  border-radius: 0 0 2px 2px;
+  background:
+    linear-gradient(rgb(60 10 0 / 0.2), rgb(255 255 255 / 0.05) 30% 72%, rgb(60 10 0 / 0.2)), var(--edge);
+}
+/* 왼쪽 위에서 드는 빛. */
+.front::before,
+.back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(158deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 42%, rgb(120 92 66 / 0.06));
+  box-shadow: inset 0 0 0 0.5px rgb(90 60 40 / 0.12);
+  pointer-events: none;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  box-shadow:
+    0 calc(var(--thick) + 1px) 2px rgb(66 36 20 / 0.42),
+    0 calc(var(--thick) + 5px) 12px rgb(84 56 38 / 0.18);
+  transition: opacity 300ms;
+}
+.card[data-turned="true"] .shade {
+  opacity: 0.85;
+}
+.ink {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  container-type: size;
+}
+
+/* 눌러 찍은 글자. 글자 안쪽 왼쪽 위에 그늘이 지고 오른쪽 아래 테두리가 밝다. */
+.pressed {
+  font-family: var(--press-font);
+  font-weight: var(--press-weight);
+  letter-spacing: var(--press-track);
+  color: transparent;
+  background-color: #85786a;
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow:
+    0.01em 0.018em 0.022em rgb(245 240 232 / 0.93),
+    0.004em 0.013em 0.004em rgb(255 255 255 / 0.5);
+}
+@media (forced-colors: active) {
+  .pressed {
+    color: CanvasText;
+    background: none;
+    text-shadow: none;
+  }
+}
+
+/* 이름 */
+.name {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(11.5px, 3.9cqw, 14.5px);
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+.job,
+.mark {
+  position: absolute;
+  top: 6.4cqw;
+}
+.job {
+  left: 6.4cqw;
+}
+.mark {
+  right: 6.4cqw;
+  font-family: var(--font-clarendon);
+  font-size: 0.78em;
+  font-weight: 560;
+  line-height: 1.98;
+  letter-spacing: 0;
+}
+.title {
+  position: absolute;
+  top: 17.5cqw;
+  left: 5.4cqw;
+  display: block;
+  font-size: min(calc(89cqw / var(--tall)), 60cqw);
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.title span {
+  display: block;
+}
+.lines {
+  position: absolute;
+  bottom: 5.4cqw;
+  left: 6.4cqw;
+}
+.person {
+  margin-bottom: 0.35em;
+  font-weight: 650;
+}
+.lines a {
+  display: inline-block;
+  padding-block: 0.28em;
+}
+.lines li:not(:has(a)) {
+  padding-block: 0.28em;
+}
+/* 긴 주소가 오른쪽 아래 단추에 닿지 않게 한다. */
+.name:has(.action) .lines li:last-child {
+  max-width: 54cqw;
+}
+.action {
+  position: absolute;
+  right: 6.4cqw;
+  bottom: 5.4cqw;
+}
+
+@container (min-aspect-ratio: 1 / 1) {
+  .name {
+    font-size: clamp(11.5px, 1.52cqw, 15.5px);
+  }
+  .job,
+  .mark {
+    top: 5.2cqw;
+  }
+  .job {
+    left: 5.2cqw;
+  }
+  .mark {
+    right: 5.2cqw;
+  }
+  .title {
+    top: auto;
+    bottom: 32cqh;
+    left: 4.7cqw;
+    font-size: min(calc(90.5cqw / var(--wide)), 23cqw);
+  }
+  .title span {
+    display: inline;
+  }
+  .lines {
+    bottom: 4.6cqw;
+    left: 5.2cqw;
+    display: flex;
+    gap: 3.4em;
+    align-items: flex-end;
+    max-width: 72cqw;
+  }
+  .lines ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em 2em;
+  }
+  .person {
+    flex: none;
+    margin-bottom: 0;
+  }
+  .name:has(.action) .lines li:last-child {
+    max-width: none;
+  }
+  .lines a,
+  .lines li:not(:has(a)) {
+    padding-block: 0;
+  }
+  .action {
+    right: 5.2cqw;
+    bottom: 4.6cqw;
+  }
+}
+@media (hover: hover) {
+  .lines a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+@media (min-width: 700px) {
+  .card {
+    --thick: 9px;
+    aspect-ratio: 9 / 5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn {
+    transition: none;
+  }
+}

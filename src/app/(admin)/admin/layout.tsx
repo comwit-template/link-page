@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  title: "명함 관리",
   robots: { index: false, follow: false, nocache: true },
 };
 

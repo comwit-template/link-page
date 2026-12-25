@@ -180,6 +180,8 @@ const serwist = new Serwist({
   // The offline page links this deployment's chunks, so it follows the app version.
   precacheEntries: [
     { url: OFFLINE_URL, revision: APP_VERSION },
+    // 건네는 화면은 한 번 열어 두면 인터넷이 끊겨도 보인다. 문서에는 개인 내용이 없다.
+    { url: "/hand", revision: APP_VERSION },
     { url: "/manifest.webmanifest", revision: APP_VERSION },
     { url: "/favicon.ico", revision: __COMWIT_FAVICON_REVISION__ },
   ],

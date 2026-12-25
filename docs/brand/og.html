@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름과 옆면 색을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다.
+     stack.webp 는 위에서 내려다본 명함 묶음 사진이다. 종이 면은 위쪽 74%에, 옆면은 그 아래에 놓인다. 사진이 없으면 아래 색으로 그린다. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Besley;
+    font-weight: 400 900;
+    src: url("../../src/app/fonts/BesleyVariable.woff2");
+  }
+  @font-face {
+    font-family: Pretendard;
+    font-weight: 45 920;
+    src: url("../../src/app/fonts/PretendardVariable.woff2");
+  }
+  body {
+    --edge: #e2421c;
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    color: #26221f;
+  }
+  .paper {
+    position: absolute;
+    inset: 0 0 26%;
+    background: linear-gradient(158deg, #fffefb, #fbf9f5 45%, #f4efe8);
+  }
+  .edges {
+    position: absolute;
+    inset: 74% 0 0;
+    background: repeating-linear-gradient(#b52f0e 0 2px, var(--edge) 4px 24px, #b52f0e 28px, #57200f 30px 32px, #f3ede5 33px 41px);
+  }
+  .photo {
+    position: absolute;
+    inset: 0;
+    background: url("stack.webp") center / cover;
+  }
+  h1 {
+    position: absolute;
+    top: 138px;
+    left: 62px;
+    margin: 0;
+    font: 640 204px/1 Besley;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    color: transparent;
+    background: #85786a;
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow:
+      0.01em 0.018em 0.022em rgb(245 240 232 / 0.93),
+      0.004em 0.013em 0.004em rgb(255 255 255 / 0.5);
+  }
+  p {
+    position: absolute;
+    top: 58px;
+    left: 72px;
+    margin: 0;
+    font: 500 28px/1 Pretendard;
+    letter-spacing: -0.02em;
+  }
+  p + p {
+    right: 72px;
+    left: auto;
+    font: 560 23px/1.2 Besley;
+    letter-spacing: 0;
+  }
+</style>
+<div class="paper"></div>
+<div class="edges"></div>
+<div class="photo"></div>
+<p>종이 조형 작가 백이든</p>
+<p>Paper Hello</p>
+<h1>Eden Baek</h1>

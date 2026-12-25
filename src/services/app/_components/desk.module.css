@@ -1,0 +1,15 @@
+.desk {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  color: var(--card-ink);
+}
+/* 왼쪽 위 창에서 드는 빛. 화면을 내려도 그대로 있다. */
+.desk::before {
+  content: "";
+  position: fixed;
+  /* 사파리 아래 막대 뒤까지 채운다. */
+  inset: 0 0 -140px;
+  z-index: -1;
+  background: radial-gradient(130% 95% at 26% 4%, #f3eeea 0, #eae3dd 46%, #dcd3cc 100%);
+}

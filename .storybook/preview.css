@@ -8,3 +8,22 @@
 :root {
   --font-pretendard: 'Storybook Pretendard';
 }
+
+@font-face {
+  font-family: 'Storybook Besley';
+  src: url('../src/app/fonts/BesleyVariable.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Storybook Courier';
+  src: url('../src/app/fonts/CourierPrime-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-besley: 'Storybook Besley';
+  --font-courier: 'Storybook Courier';
+}

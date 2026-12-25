@@ -1,0 +1,48 @@
+.page {
+  max-width: 620px;
+  padding: 4px 24px 80px;
+  margin: 0 auto;
+  font-size: 15.5px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+.back {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 52px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.back svg {
+  width: 18px;
+  height: 18px;
+}
+.page h1 {
+  margin: 6svh 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.page h2 {
+  margin: 38px 0 10px;
+  font-size: 18px;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+}
+.page p + p {
+  margin-top: 8px;
+}
+.page dl {
+  margin-bottom: 14px;
+  border-top: 1px solid var(--card-ink);
+}
+.page dl > div {
+  display: grid;
+  grid-template-columns: 6.2em 1fr;
+  padding: 11px 0;
+  border-bottom: 1px solid rgb(38 34 31 / 0.14);
+}
+.page dt {
+  font-weight: 620;
+}

@@ -1,0 +1,217 @@
+.page {
+  --bar: 52px;
+  min-height: 100svh;
+  padding: 0 22px calc(28px + env(safe-area-inset-bottom));
+}
+.bar {
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.bar p {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--desk-quiet);
+}
+.back,
+.again {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 44px;
+  padding-right: 10px;
+}
+.back svg,
+.again svg {
+  width: 18px;
+  height: 18px;
+}
+.page[data-picked="true"] .back {
+  display: none;
+}
+
+.choose h1 {
+  margin: clamp(10px, 4svh, 40px) 0 clamp(16px, 3.4svh, 32px);
+  font-size: 27px;
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+/* 고르기 전에는 겹친 명함만, 고른 뒤에는 그 명함만 보인다. */
+.show {
+  display: none;
+}
+.page[data-picked="true"] .choose {
+  display: none;
+}
+.page[data-picked="true"] .show {
+  display: block;
+}
+
+.choices {
+  --card: min(calc(100vw - 44px), 420px);
+  display: grid;
+  gap: calc(var(--card) * 0.058);
+  width: var(--card);
+  margin-inline: auto;
+}
+.choices li {
+  position: relative;
+}
+.choices li:nth-child(1) {
+  rotate: 0.4deg;
+}
+.choices li:nth-child(2) {
+  rotate: -0.5deg;
+}
+.choices li:nth-child(3) {
+  rotate: 0.2deg;
+}
+.choices .choice {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 5;
+  text-align: left;
+}
+.choice span {
+  white-space: nowrap;
+}
+.to,
+.has {
+  position: absolute;
+  top: 6cqw;
+  font-size: clamp(12.5px, 4.1cqw, 16px);
+  letter-spacing: -0.02em;
+}
+.to {
+  left: 6.4cqw;
+  font-weight: 660;
+}
+.has {
+  right: 6.4cqw;
+  max-width: 55cqw;
+  overflow: hidden;
+  color: var(--card-quiet);
+  font-size: clamp(11.5px, 3.5cqw, 14px);
+  line-height: 1.75;
+  text-overflow: ellipsis;
+}
+.who {
+  position: absolute;
+  top: 19cqw;
+  left: 5.4cqw;
+  font-size: min(calc(88cqw / var(--em)), 24cqw);
+  line-height: 1;
+}
+@media (hover: hover) {
+  .choice > span {
+    transition: translate 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .choice:hover > span {
+    translate: 0 -8px;
+  }
+}
+
+.card {
+  width: max(236px, min(calc(100vw - 44px), calc((100svh - var(--bar) - 88px) * 5 / 9), 400px));
+  margin: 4px auto 0;
+  animation: hand 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes hand {
+  from {
+    opacity: 0;
+    translate: 0 40svh;
+    rotate: 3deg;
+  }
+}
+.reach {
+  max-width: 400px;
+  margin: 26px auto 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--desk-quiet);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.shut {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  min-height: 80svh;
+  text-align: center;
+}
+.shut h1 {
+  font-size: 22px;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.shut a {
+  justify-self: center;
+  padding: 12px;
+  font-weight: 620;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* 넓은 화면에서는 고르는 곳과 건네는 명함을 나란히 놓는다. */
+@media (min-width: 1000px) {
+  .page {
+    --bar: 72px;
+    display: grid;
+    grid-template-rows: var(--bar) 1fr;
+    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+    column-gap: clamp(48px, 7vw, 120px);
+    padding: 0 44px 40px;
+  }
+  .bar {
+    grid-column: 1 / -1;
+  }
+  .page[data-picked="true"] .back {
+    display: flex;
+  }
+  .again {
+    display: none;
+  }
+  .page .choose,
+  .page[data-picked="true"] .choose,
+  .page .show,
+  .page[data-picked="true"] .show {
+    display: block;
+    align-self: center;
+  }
+  .choose h1 {
+    margin-top: 0;
+    font-size: 32px;
+  }
+  .choices {
+    --card: max(250px, min(100%, calc((100svh - 250px) * 0.56)));
+    margin-left: 0;
+  }
+  .choices li {
+    transition: translate 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* 고른 명함이 묶음에서 조금 빠져나온다. */
+  .choices li:has([aria-pressed="true"]) {
+    translate: 22px 0;
+  }
+  .card {
+    width: min(100%, calc((100svh - 210px) * 9 / 5), 860px);
+  }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .card {
+    width: min(100%, 640px);
+    margin-top: 8svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

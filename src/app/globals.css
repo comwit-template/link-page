@@ -2,24 +2,44 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 명함의 색. 옆면 색과 글씨체는 앞면마다 관리자에서 고른다. */
+:root {
+  /* 종이, 잉크, 옅은 잉크, 바탕 위의 옅은 글씨 */
+  --sheet: #fbf9f5;
+  --card-ink: #26221f;
+  --card-quiet: #6c645d;
+  --desk: #e9e2dc;
+  --desk-quiet: #665c55;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 단추와 관리자도 같은 색을 쓴다. */
+  --brand: #26221f;
+  --brand-foreground: #fdfbf7;
+  --brand-strong: #45403b;
+  --brand-ink: #26221f;
+  --brand-surface: #efe9e3;
+  --ring: #c93512;
+  --radius-scale: 0.3;
+  --glass-dense-opacity: 1;
+  --overlay: rgb(52 38 28 / 0.4);
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-sheet: var(--sheet);
+  --color-card-ink: var(--card-ink);
+  --color-card-quiet: var(--card-quiet);
+  --color-desk: var(--desk);
+  /* 눌러 찍는 글씨. 영문은 납활자에서 온 클라렌던, 한글은 획이 단단한 함렡. */
+  --font-clarendon: var(--font-besley), "Hahmlet Variable", serif;
+  --font-typewriter: var(--font-courier), "Hahmlet Variable", monospace;
+}
 
 @layer base {
-  /* Always reserve the page scrollbar's space so layouts keep the same width whether or
-     not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
-     the scrollbar width; the gutter already holds that space, so cancel the margin.
-     A layered !important beats the library's unlayered !important. */
   html {
-    scrollbar-gutter: stable;
+    background: var(--desk);
+  }
+  /* 사파리는 위아래 막대를 body 의 색으로 물들인다. */
+  html body {
+    background: var(--desk);
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;

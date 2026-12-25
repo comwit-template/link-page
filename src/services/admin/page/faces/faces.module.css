@@ -1,0 +1,82 @@
+.preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  justify-items: center;
+  padding: 36px 24px 48px;
+  border-radius: var(--radius-card, 8px);
+  background: radial-gradient(130% 95% at 26% 4%, #f3eeea 0, #eae3dd 46%, #dcd3cc 100%);
+}
+/* 화면 폭과 상관없이 PC 모양과 휴대폰 모양을 함께 보여 준다. */
+.wide {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 9 / 5;
+}
+.tall {
+  width: 210px;
+  aspect-ratio: 5 / 9;
+}
+/* 좁은 화면에서는 휴대폰 모양만 보여 준다. */
+@media (max-width: 699px) {
+  .wide {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .preview {
+    position: sticky;
+    top: 24px;
+    grid-row: 1;
+    grid-column: 1;
+  }
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.swatches button {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: linear-gradient(var(--sheet) 0 68%, var(--color) 68%);
+  box-shadow: inset 0 0 0 1px rgb(38 34 31 / 0.16);
+}
+.swatches button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--card-ink);
+}
+.types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.types button {
+  display: grid;
+  gap: 2px;
+  place-items: center;
+  height: 78px;
+  border-radius: 4px;
+  font-size: 13px;
+  box-shadow: inset 0 0 0 1px rgb(38 34 31 / 0.16);
+}
+.types button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--card-ink);
+}
+.types span {
+  font-size: 27px;
+  line-height: 1.15;
+}
+.types [data-type="clarendon"] {
+  font-family: var(--font-clarendon);
+  font-weight: 640;
+}
+.types [data-type="gothic"] {
+  font-weight: 800;
+}
+.types [data-type="typewriter"] {
+  font-family: var(--font-typewriter);
+  font-weight: 700;
+}

@@ -1,0 +1,381 @@
+/* 이름 아래에 겹친 카드들. 글자와 여백은 카드 폭에 맞춰 함께 커지고 작아진다. */
+
+.sheet {
+  --pad: 6.4cqw;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  /* 아래 한 줄은 뒤집는 단추 자리다. 글이 길거나 카드가 작으면 사진이 먼저 줄어든다. */
+  padding: 5.4cqw var(--pad) calc(5.4cqw + 2.9em);
+  font-size: clamp(11.5px, 3.9cqw, 14.5px);
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+.action {
+  position: absolute;
+  right: var(--pad);
+  bottom: 5.4cqw;
+}
+.word {
+  flex: none;
+  margin-left: -0.03em;
+  font-size: 31cqw;
+  line-height: 0.98;
+}
+.photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  background: #e9e4dd;
+  object-fit: cover;
+}
+.head {
+  display: contents;
+}
+.arrows {
+  display: none;
+}
+
+/* 작업 */
+.strip {
+  display: flex;
+  gap: 2.6cqw;
+  margin: 5cqw calc(var(--pad) * -1) 0;
+  padding-inline: var(--pad);
+  overflow-x: auto;
+  scroll-padding-inline: var(--pad);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.strip li {
+  flex: none;
+  width: 73cqw;
+  scroll-snap-align: start;
+}
+.strip button {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+.strip img {
+  width: 100%;
+  margin-bottom: 0.75em;
+}
+.strip strong {
+  font-weight: 650;
+}
+.strip span {
+  color: var(--card-quiet);
+}
+
+/* 뒤집히는 동안 아이폰 사파리에서 사진이 사라지지 않게 잠깐 멈춘 목록으로 둔다. */
+[data-deep="true"] .strip {
+  overflow-x: hidden;
+}
+
+/* 인사 */
+.portrait {
+  width: calc(100% + var(--pad) * 2);
+  max-width: none;
+  flex: 0 1 auto;
+  min-height: 30cqh;
+  margin: -5.4cqw calc(var(--pad) * -1) 0;
+}
+.letter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  margin-top: 4.6cqw;
+  word-break: keep-all;
+}
+.word + .letter {
+  gap: 0.8em;
+  margin-top: 20cqw;
+}
+.letter h2 {
+  font-size: 1.32em;
+  font-weight: 660;
+  letter-spacing: -0.03em;
+}
+.letter p {
+  white-space: pre-line;
+}
+.word + .letter h2 {
+  font-size: 1.5em;
+}
+.word + .letter p {
+  max-width: 21em;
+  font-size: 1.12em;
+  line-height: 1.7;
+}
+
+/* 가게, 영상, 약속의 줄 */
+.rows {
+  width: 100%;
+  border-top: 1px solid var(--card-ink);
+}
+.rows li {
+  border-bottom: 1px solid rgb(38 34 31 / 0.13);
+}
+.rows a,
+.rows button,
+.rows div {
+  display: flex;
+  gap: 1.4em;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: max(35px, 13.2cqw);
+  font-size: 1.04em;
+}
+.rows span:first-child {
+  font-weight: 620;
+}
+.rows span:last-child {
+  display: inline-flex;
+  flex: none;
+  gap: 0.6em;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.rows svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.ad {
+  margin-left: 0.6em;
+  padding: 0.12em 0.4em;
+  border: 1px solid rgb(38 34 31 / 0.4);
+  border-radius: 2px;
+  font-size: 0.76em;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.goods {
+  margin-top: 13cqw;
+}
+.all {
+  display: inline-block;
+  margin-top: 0.5em;
+  padding-block: 0.7em;
+  font-weight: 620;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* 영상 */
+.still {
+  flex: 0 1 auto;
+  width: 53cqw;
+  min-height: 0;
+  margin-top: 5cqw;
+}
+.aside {
+  position: absolute;
+  top: 40cqw;
+  left: 64cqw;
+  width: 27cqw;
+  word-break: keep-all;
+}
+.sheet[data-kind="film"] .rows {
+  margin-top: 6cqw;
+}
+
+/* 약속 */
+.week {
+  margin-top: 15cqw;
+}
+.week ul {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.4cqw;
+  font-weight: 640;
+  line-height: 1.2;
+}
+.week ul span {
+  font-weight: 800;
+  background-color: #6d6053;
+  text-shadow:
+    0.03em 0.045em 0.03em rgb(243 237 228 / 0.92),
+    0.02em 0.03em 0.01em rgb(255 255 255 / 0.5);
+}
+.week p {
+  margin-top: 0.7em;
+  color: var(--card-quiet);
+}
+.sheet[data-kind="meet"] .rows {
+  margin-top: 11cqw;
+}
+
+@media (hover: hover) {
+  .rows a:hover span:first-child,
+  .rows button:hover span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
+/* 휴대폰을 눕혔을 때처럼 아주 낮은 가로 카드. */
+@container (min-aspect-ratio: 1 / 1) and (max-height: 330px) {
+  .sheet .aside {
+    display: none;
+  }
+}
+
+/* 가로 카드 */
+@container (min-aspect-ratio: 1 / 1) {
+  .sheet {
+    --pad: 5.2cqw;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 5cqw;
+    padding: 4.4cqw var(--pad) 4.6cqw;
+    font-size: clamp(11.5px, 1.52cqw, 15.5px);
+  }
+  .action {
+    right: auto;
+    bottom: 4.6cqw;
+    left: var(--pad);
+  }
+  .word {
+    align-self: start;
+    font-size: 12.6cqw;
+  }
+
+  .sheet[data-kind="works"] {
+    grid-template-columns: 37cqw 1fr;
+    column-gap: 0;
+  }
+  .head {
+    display: block;
+  }
+  .arrows {
+    display: flex;
+    margin: 1.6cqw 0 0 -12px;
+  }
+  .arrows button {
+    width: 44px;
+    height: 44px;
+  }
+  .arrows svg {
+    width: 20px;
+    height: 20px;
+  }
+  .strip {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    gap: 1.4cqw;
+    margin: 0 calc(var(--pad) * -1) 0 0;
+    padding: 0 var(--pad) 0 0;
+    scroll-padding-inline: 0;
+  }
+  .strip li {
+    width: calc((100cqh - 9cqw - 3.9em) * 0.8);
+  }
+
+  .sheet[data-kind="note"]:has(.portrait) {
+    grid-template-columns: 1fr calc(80cqh - var(--pad));
+  }
+  .portrait {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80cqh;
+    height: 100cqh;
+    margin: 0;
+  }
+  .portrait + .letter {
+    grid-row: 1;
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .letter h2 {
+    font-size: 2.35em;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+  }
+  .letter p {
+    max-width: 25em;
+    font-size: 1.06em;
+    line-height: 1.75;
+  }
+  .word + .letter {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin-top: 0;
+  }
+  .word + .letter h2 {
+    font-size: 2.1em;
+  }
+
+  .rows a,
+  .rows button,
+  .rows div {
+    min-height: max(36px, 4.7cqw);
+  }
+  .goods {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .sheet[data-kind="film"] {
+    grid-template-columns: calc(80cqh - var(--pad)) 1fr;
+    column-gap: calc(var(--pad) + 4cqw);
+    grid-template-rows: auto 1fr auto;
+  }
+  .sheet[data-kind="film"] .action {
+    right: var(--pad);
+    left: auto;
+  }
+  .still {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80cqh;
+    height: 100cqh;
+    max-width: none;
+    margin: 0;
+  }
+  .sheet[data-kind="film"] .word {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .aside {
+    position: static;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    width: auto;
+    margin-bottom: 1.2em;
+  }
+  .sheet[data-kind="film"] .rows {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0 0 5.4em;
+  }
+
+  .week {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    margin: 2.1cqw 0 0;
+  }
+  .week ul {
+    font-size: 3.1cqw;
+  }
+  .sheet[data-kind="meet"] {
+    grid-template-rows: 1fr auto;
+  }
+  .sheet[data-kind="meet"] .rows {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 0 1cqw;
+  }
+}

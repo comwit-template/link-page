@@ -23,7 +23,15 @@ const frameProtectionHeaders = frameHeaderRules({
   selfOnlyPaths: SELF_ONLY_FRAME_PATHS,
 });
 
+// Browser code is public. Once the site is live, the sample file (which may hold the owner's phone
+// number and the address of a hidden face) must not be part of it.
+const sampleAlias: Record<string, string> =
+  process.env.NEXT_PUBLIC_SITE_MODE === "live"
+    ? { "@/lib/sample-site": "./src/lib/sample-site/none.ts" }
+    : {};
+
 const nextConfig: NextConfig = {
+  turbopack: { resolveAlias: sampleAlias },
   // Comwit Cloud's brrrd build adapter emits dist/brrrd. `next build` only saves its
   // input; `pnpm run build` then packages it in a fresh process to save memory.
   adapterPath: require.resolve("./scripts/brrrd-package.mjs"),
@@ -34,8 +42,13 @@ const nextConfig: NextConfig = {
   // `pnpm run build` type checks first in its own process (scripts/typecheck.mjs) and
   // stops on errors; Next's check inside `next build` would share the build's heap.
   typescript: { ignoreBuildErrors: true },
+  devIndicators: false,
   deploymentId: appVersion,
   env: { NEXT_PUBLIC_COMWIT_APP_VERSION: appVersion },
+  // A card streams its metadata. KakaoTalk, Daum and Naver are missing from Next's default bot
+  // list, so without this their share previews would find no title or photo inside <head>.
+  htmlLimitedBots:
+    /kakaotalk-scrap|Daum|Yeti|[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|googleweblight/i,
   // Cache Components separates reusable static shells/RSC payloads from
   // request-time data. Partial Prefetching then fetches only the reusable shell.
   cacheComponents: true,
@@ -59,6 +72,8 @@ const nextConfig: NextConfig = {
       turbopackInputSourceMaps: false,
       serverSourceMaps: false,
     }),
+    // The service layout reads request data in one client boundary. Validate only segments that declare `instant`.
+    instantInsights: { validationLevel: "manual-warning" },
     // Reuse static RSC payloads for the lifetime of this deployment. Dynamic
     // payloads always revalidate, matching the service worker's cache boundary.
     staleTimes: {
@@ -72,6 +87,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       ...frameProtectionHeaders,
+      // 건네는 화면은 주인만 쓴다.
+      { source: "/hand", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       {
         source: "/sw.js",
         headers: [

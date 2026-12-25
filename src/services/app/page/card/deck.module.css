@@ -1,0 +1,146 @@
+/* 겹친 카드. `--p` 는 넘긴 장수, `--i` 는 몇 번째 카드인지, `--n` 은 넘길 수 있는 카드의 수다. */
+
+.deck {
+  --p: 0;
+  --bar: 56px;
+  --gap: 10px;
+  --tail: 100px;
+  --high: calc(100svh - var(--bar) - var(--tail));
+  /* 휴대폰: 화면 폭에 맞추고, 낮은 화면에서는 줄이되 읽을 수 있는 크기에서 멈춘다. */
+  --wide: max(228px, min(calc(100vw - 44px), calc(var(--high) * 5 / 9), 420px));
+  height: calc(100lvh + (var(--n) - 1) * 72svh);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  /* 카드는 막대가 보일 때의 높이에 맞추고, 바탕은 막대가 접혔을 때의 높이까지 채운다. */
+  height: 100lvh;
+  padding-bottom: calc(100lvh - 100svh);
+  overflow: clip;
+}
+.stack {
+  position: relative;
+  flex: none;
+  width: var(--wide);
+  margin: auto;
+  aspect-ratio: 5 / 9;
+  translate: 0 calc(var(--tail) / -2 + 12px);
+}
+.sheet,
+.blank {
+  --d: calc(var(--i) - var(--p));
+  --under: max(var(--d), 0);
+  --away: clamp(0, calc(var(--d) * -1), 1);
+  /* 맨 위에 올라온 카드는 반듯해진다. */
+  --loose: min(var(--under), 1);
+  position: absolute;
+  inset: 0;
+  z-index: calc(20 - var(--i));
+  transform: translate3d(
+      calc(var(--loose) * var(--x)),
+      calc(var(--under) * var(--gap) - var(--away) * (100% + 34svh)),
+      0
+    )
+    rotate(calc(var(--loose) * var(--r) - var(--away) * 3deg));
+}
+.blank:last-child > span:first-child {
+  box-shadow:
+    0 calc(var(--thick) + 2px) 4px rgb(66 36 20 / 0.45),
+    0 calc(var(--thick) + 22px) 36px -8px rgb(84 56 38 / 0.36),
+    0 calc(var(--thick) + 54px) 80px -14px rgb(84 56 38 / 0.32);
+}
+/* 아래에 깔린 카드는 빈 종이로 두고, 위 카드가 빠지기 시작할 때 나타난다. */
+.sheet > div > div > div {
+  opacity: clamp(0, calc((1 - var(--d)) * 14), 1);
+}
+/* 다른 앞면을 고르면 새 카드가 묶음 위에 놓인다. */
+.sheet:first-child {
+  animation: deal 620ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    translate: 0 -7svh;
+    rotate: -2.4deg;
+  }
+}
+
+.flip {
+  gap: 0.45em;
+  height: 44px;
+  margin: -11px -10px;
+  padding-inline: 10px;
+  border-radius: 2px;
+  font-weight: 620;
+}
+.flip svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+.turnBack {
+  position: absolute;
+  right: 6.4cqw;
+  bottom: 5.4cqw;
+}
+@media (min-width: 700px) {
+  .deck {
+    --bar: 72px;
+    --gap: 13px;
+    --tail: 148px;
+    --wide: max(560px, min(calc(100vw - 112px), calc(var(--high) * 9 / 5), 1000px));
+  }
+  .stack {
+    aspect-ratio: 9 / 5;
+    translate: 0 calc(var(--tail) / -2 + 20px);
+  }
+  .turnBack {
+    right: 5.2cqw;
+    bottom: 4.6cqw;
+  }
+}
+@media (max-height: 560px) {
+  .deck {
+    --bar: 46px;
+    --tail: 50px;
+  }
+  .stack {
+    margin-top: 6px;
+    translate: none;
+  }
+}
+
+/* 움직임을 줄인 기기에서는 넘기지 않고 차례로 놓는다. */
+@media (prefers-reduced-motion: reduce) {
+  .deck {
+    height: auto;
+  }
+  .stage {
+    position: static;
+    height: auto;
+    padding-bottom: 90px;
+  }
+  .stack {
+    display: grid;
+    gap: 44px;
+    margin-top: 20px;
+    aspect-ratio: auto;
+    translate: none;
+  }
+  .sheet,
+  .blank {
+    position: relative;
+    inset: auto;
+    transform: none;
+  }
+  .sheet:first-child {
+    animation: none;
+  }
+  .sheet > div > div > div {
+    opacity: 1;
+  }
+  .blank {
+    display: none;
+  }
+}
