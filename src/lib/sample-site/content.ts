@@ -110,7 +110,7 @@ export const content: SiteContent = {
       work('흰 계단', '전시장 바닥에 세운 계단', 'white-stair'),
       work('종이 물결', '촬영 배경으로 만든 벽', 'paper-wave'),
       work('한 장의 의자', '자르지 않고 접은 모형', 'one-chair'),
-      work('열두 겹', '한 겹씩 도려낸 원', 'twelve-layers'),
+      work('겹겹이', '한 겹씩 도려낸 원', 'twelve-layers'),
       work('바람 드는 벽', '숨 쉬듯 열리는 창살', 'breathing-wall'),
       work('주홍 단면', '옆면에만 색을 넣은 묶음', 'red-edge'),
       work('접는 연습', '책상 위의 작은 모형들', 'practice'),
