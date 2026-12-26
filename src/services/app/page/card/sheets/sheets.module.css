@@ -78,22 +78,22 @@
 
 /* 인사 */
 .portrait {
-  width: calc(100% + var(--pad) * 2);
-  max-width: none;
-  flex: 0 1 auto;
-  min-height: 30cqh;
-  margin: -5.4cqw calc(var(--pad) * -1) 0;
+  width: min(52cqw, 25svh);
+  aspect-ratio: 4 / 5;
+  align-self: flex-start;
+  object-fit: cover;
+}
+span.portrait {
+  background: rgb(110 105 98 / 0.04);
+  border: 1px solid rgb(110 105 98 / 0.22);
 }
 .letter {
   display: flex;
   flex-direction: column;
   gap: 0.4em;
   margin-top: 4.6cqw;
+  overflow-y: auto;
   word-break: keep-all;
-}
-.word + .letter {
-  gap: 0.8em;
-  margin-top: 20cqw;
 }
 .letter h2 {
   font-size: 1.32em;
@@ -102,14 +102,6 @@
 }
 .letter p {
   white-space: pre-line;
-}
-.word + .letter h2 {
-  font-size: 1.5em;
-}
-.word + .letter p {
-  max-width: 21em;
-  font-size: 1.12em;
-  line-height: 1.7;
 }
 
 /* 가게, 영상, 약속의 줄 */
@@ -204,6 +196,7 @@
 }
 .week p {
   margin-top: 0.7em;
+  word-break: keep-all;
   color: var(--card-quiet);
 }
 .sheet[data-kind="meet"] .rows {
@@ -289,9 +282,9 @@
     margin: 0;
   }
   .portrait + .letter {
-    grid-row: 1;
+    grid-row: 1 / -1;
     grid-column: 1;
-    margin-top: 0;
+    margin: 0 0 3.5em;
   }
   .letter h2 {
     font-size: 2.35em;
@@ -302,15 +295,6 @@
     max-width: 25em;
     font-size: 1.06em;
     line-height: 1.75;
-  }
-  .word + .letter {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    align-self: center;
-    margin-top: 0;
-  }
-  .word + .letter h2 {
-    font-size: 2.1em;
   }
 
   .rows a,

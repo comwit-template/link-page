@@ -15,7 +15,7 @@ export const sendActions = action<MeetingActions>(({ state }) => {
         await meetingApi.send(input)
         return true
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : '보내지 못했어요. 잠시 뒤에 다시 눌러 주세요.')
+        toast.error(error instanceof Error ? error.message : '문의 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.')
         return false
       } finally {
         this.model.isSending = false

@@ -17,11 +17,11 @@ async function _send(input: MeetingInput): Promise<void> {
   const face = content && findFace(content, slug)
   const isOpen = face?.cards.some(({ kind, on }) => kind === 'meet' && on) && !content?.meet.url
   const picked = content?.meet.modes[mode]
-  if (!face || !isOpen || !picked) throw new ActionError('지금은 약속을 받지 않아요.')
+  if (!face || !isOpen || !picked) throw new ActionError('현재는 일정 문의를 받지 않습니다.')
   if (day !== null && !content.meet.days[day])
-    throw new ActionError('그 요일은 쉬어요. 다른 요일을 골라 주세요.')
+    throw new ActionError('해당 요일은 상담이 어렵습니다. 다른 요일을 선택해 주세요.')
   if ((await meetingRepository.countSince(new Date(Date.now() - HOUR))) >= NEW_PER_HOUR)
-    throw new ActionError('부탁이 한꺼번에 몰렸어요. 조금 뒤에 다시 보내 주세요.')
+    throw new ActionError('문의가 많아 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.')
   await meetingRepository.create({ faceLabel: face.label, mode: picked.name, day, name, contact, memo })
 }
 

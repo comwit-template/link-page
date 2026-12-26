@@ -52,10 +52,10 @@ export function CardBack({
           {handing ? (
             <>
               <Button variant="plain" size="none" className={styles.solid} onClick={() => shareCard(card)}>
-                주소 보내기
+                명함 링크 공유
               </Button>
               <Button variant="plain" size="none" className={styles.line} onClick={() => shareContact(card)}>
-                연락처 파일 보내기
+                연락처 파일 공유
               </Button>
             </>
           ) : (
@@ -64,12 +64,12 @@ export function CardBack({
                 연락처 저장
               </OutLink>
               <Button variant="plain" size="none" className={styles.line} onClick={() => shareCard(card)}>
-                주소 보내기
+                명함 링크 공유
               </Button>
             </>
           )}
         </div>
-        {saved ? <p className={styles.saved}>함께 저장: {saved}</p> : null}
+        {saved ? <p className={styles.saved}>저장 항목 · {saved}</p> : null}
       </div>
       {action}
     </div>

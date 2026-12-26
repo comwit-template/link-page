@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { RotateCcwIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { NameFront, PaperCard } from '@/lib/components/paper-card'
-import { siteCopy, type CardPage } from '@/lib/site'
+import { OutLink } from '@/lib/components/out-link'
+import { siteCopy, won, type CardPage } from '@/lib/site'
 import { CardBack } from '@/services/app/_components'
 import styles from './deck.module.css'
 import { Footer } from './footer'
@@ -38,10 +39,22 @@ export function Deck({ page }: { page: CardPage }) {
   const [turned, setTurned] = useState<number | null>(null)
   const { edge, type } = page
 
+  const feature = page.sheets.find((sheet) => sheet.kind === 'works' || sheet.kind === 'shop')
+  const meeting = page.sheets.findIndex((sheet) => sheet.kind === 'meet')
+  const work = feature?.kind === 'works' ? feature.items[0] : null
+  const product = feature?.kind === 'shop' ? feature.items[0] : null
+  const inquiry = meeting >= 0 && (
+    <Button variant="plain" size="none" className={styles.inquiry} onClick={() => goTo(meeting + 1)}>
+      일정 문의
+    </Button>
+  )
   const names = [page.label, ...page.sheets.map(({ kind }) => siteCopy.cards[kind])]
   const card = (index: number, front: (action: React.ReactNode) => React.ReactNode) => {
     const isTurned = turned === index && current === index
-    const flip = () => setTurned(isTurned ? null : index)
+    const flip = () => {
+      if (current !== index) goTo(index)
+      setTurned(isTurned ? null : index)
+    }
     const flipButton = (label: string, text: string) => (
       <Button variant="plain" size="none" className={styles.flip} onClick={flip} aria-label={label}>
         <RotateCcwIcon />
@@ -51,6 +64,7 @@ export function Deck({ page }: { page: CardPage }) {
     return (
       <PaperCard
         key={index}
+        data-sheet={index}
         edge={edge}
         type={type}
         turned={isTurned}
@@ -78,7 +92,15 @@ export function Deck({ page }: { page: CardPage }) {
           if (isPaper && !getSelection()?.toString()) flip()
         }}
       >
-        {front(flipButton('뒤집어서 연락처 저장', '연락처 저장'))}
+        {front(
+          <div className={styles.tools}>
+            {index > 0 && page.sheets[index - 1].kind === 'works' && inquiry}
+            {flipButton('명함 QR 보기', 'QR 공유')}
+            <OutLink className={styles.save} href={`${page.path}/contact.vcf`}>
+              연락처 저장
+            </OutLink>
+          </div>,
+        )}
       </PaperCard>
     )
   }
@@ -90,7 +112,25 @@ export function Deck({ page }: { page: CardPage }) {
           <TopBar choices={page.choices} />
           <div className={styles.stack}>
             {card(0, (action) => (
-              <NameFront front={page} action={action} />
+              <NameFront front={page} action={action}>
+                {feature || inquiry ? (
+                  <div className={styles.preview}>
+                    {work ? (
+                      <img src={work.photo.thumb || work.photo.url} alt="" width={80} height={100} />
+                    ) : null}
+                    <div>
+                      {work ? <p><strong>{work.title}</strong>{work.detail && ` · ${work.detail}`}</p> : null}
+                      {product ? <p><strong>{product.name}</strong> · {won(product.price)}</p> : null}
+                      {feature ? (
+                        <Button variant="plain" size="none" onClick={() => goTo(page.sheets.indexOf(feature) + 1)}>
+                          {work ? '작업 보기' : '상품과 가격 보기'}
+                        </Button>
+                      ) : null}
+                      {inquiry}
+                    </div>
+                  </div>
+                ) : null}
+              </NameFront>
             ))}
             {page.sheets.map((sheet, index) =>
               card(index + 1, (action) => <SheetFront sheet={sheet} page={page} action={action} />),

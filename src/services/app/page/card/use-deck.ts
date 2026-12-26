@@ -39,6 +39,7 @@ export function useDeck(count: number) {
     }
     const paint = () => {
       frame = 0
+      if (still.matches) return
       const { turned } = measure()
       deck.style.setProperty('--p', turned.toFixed(4))
       setCurrent(Math.round(turned))
@@ -80,7 +81,12 @@ export function useDeck(count: number) {
   /** 키보드로 아래 카드의 단추에 닿았을 때 그 카드를 맨 위로 올린다. */
   function goTo(index: number) {
     const deck = root.current
-    if (!deck || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!deck || count < 2) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCurrent(index)
+      deck.querySelector<HTMLElement>(`[data-sheet="${index}"]`)?.scrollIntoView({ block: 'center' })
+      return
+    }
     const top = deck.getBoundingClientRect().top + scrollY
     const step = (deck.offsetHeight - (deck.firstElementChild as HTMLElement).offsetHeight) / (count - 1)
     scrollTo({ top: top + index * step, behavior: 'smooth' })

@@ -5,7 +5,7 @@ import styles from './paper-card.module.css'
 import { Pressed } from './pressed'
 
 /** 이름을 눌러 찍은 앞면. 관리자의 미리 보기도 이 화면을 그대로 쓴다. */
-export function NameFront({ front, action }: { front: FrontView; action?: React.ReactNode }) {
+export function NameFront({ front, action, children }: { front: FrontView; action?: React.ReactNode; children?: React.ReactNode }) {
   const { title, type } = front
   const size = {
     '--tall': Math.max(emWidth(title.first, type), emWidth(title.second, type)),
@@ -18,6 +18,7 @@ export function NameFront({ front, action }: { front: FrontView; action?: React.
       <Pressed as="h1" className={styles.title} style={size}>
         <span>{title.first}</span> {title.second ? <span>{title.second}</span> : null}
       </Pressed>
+      {children}
       <div className={styles.lines}>
         <p className={styles.person}>{front.name}</p>
         <ul>

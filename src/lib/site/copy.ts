@@ -21,7 +21,7 @@ export const siteCopy = {
   ad: '광고',
   consent: {
     label: '개인정보 수집에 동의합니다',
-    items: '이름, 연락처, 남긴 말',
-    purpose: '약속을 정하고 답하는 데에만',
+    items: '이름, 연락처, 상담 방식, 희망 요일, 문의 내용',
+    purpose: '일정 조율과 답변에만',
   },
 } as const

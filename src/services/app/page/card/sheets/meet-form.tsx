@@ -64,16 +64,18 @@ export function MeetForm({
       <BottomSheetContent className={styles.sheet}>
         {sent ? (
           <div className={styles.done} role="status">
-            <BottomSheetTitle className={styles.title}>쪽지를 남겼어요</BottomSheetTitle>
+            <BottomSheetTitle className={styles.title}>
+              {sampleSite ? '입력 내용 확인' : '일정 문의를 보냈습니다'}
+            </BottomSheetTitle>
             <BottomSheetDescription className={styles.quiet}>
               {sampleSite
-                ? '둘러보는 화면이라 실제로 전해지지는 않아요.'
-                : `${sent.contact}로 답을 드릴게요.`}
+                ? '입력한 내용은 전송하지 않았습니다. 예약도 없습니다.'
+                : `${sent.contact}로 연락드려 일정을 조율합니다.`}
             </BottomSheetDescription>
             <dl>
               <div>
                 <dt>{sheet.modes[sent.mode].name}</dt>
-                <dd>{sent.day === null ? '요일은 아무 때나' : `${days[sent.day]}요일`}</dd>
+                <dd>{sent.day === null ? '요일 무관' : `${days[sent.day]}요일`}</dd>
               </div>
               <div>
                 <dt>{sent.name}</dt>
@@ -91,11 +93,13 @@ export function MeetForm({
                 {mode === null ? '' : sheet.modes[mode].name}
               </BottomSheetTitle>
               <BottomSheetDescription className={styles.quiet}>
-                언제가 좋은지 남겨 주시면 맞춰 볼게요.
+                {sampleSite
+                  ? '체험 화면입니다. 문의를 보내거나 예약을 잡지 않습니다.'
+                  : '원하는 요일을 선택해 주세요. 일정을 확인한 뒤 연락드립니다.'}
               </BottomSheetDescription>
             </BottomSheetHeader>
             <div className={styles.fields}>
-              <div role="group" aria-label="요일" className={styles.days}>
+              <div role="group" aria-label="희망 요일" className={styles.days}>
                 {[...days.keys()]
                   .filter((day) => sheet.days[day])
                   .map((day) => (
@@ -115,7 +119,7 @@ export function MeetForm({
                   aria-pressed={draft.day === null}
                   onClick={() => change({ day: null })}
                 >
-                  아무 때나
+                  요일 무관
                 </Button>
               </div>
               <TextField label="이름" required error={errors.name}>
@@ -126,14 +130,14 @@ export function MeetForm({
                   onChange={(event) => change({ name: event.target.value })}
                 />
               </TextField>
-              <TextField label="답을 받을 전화번호나 메일" required error={errors.contact}>
+              <TextField label="답변받을 전화번호나 이메일" required error={errors.contact}>
                 <Input
                   value={draft.contact}
                   maxLength={60}
                   onChange={(event) => change({ contact: event.target.value })}
                 />
               </TextField>
-              <TextField label="하고 싶은 이야기" error={errors.memo}>
+              <TextField label="문의 내용과 희망 시간 (선택)" error={errors.memo}>
                 <Textarea
                   value={draft.memo}
                   maxLength={200}
@@ -151,13 +155,13 @@ export function MeetForm({
                 </label>
                 {errors.agreed ? <p role="alert" className={styles.error}>{errors.agreed}</p> : null}
                 <p>
-                  {consent.items}을 {consent.purpose} 쓰고 {sheet.keepDays}일 뒤에 지워요.{' '}
+                  {consent.items}을 {consent.purpose} 사용하며 {sheet.keepDays}일 후 삭제합니다.{' '}
                   <Link href="/privacy">자세히</Link>
                 </p>
               </div>
             </div>
             <Button type="submit" variant="plain" size="none" className={styles.submit} disabled={meeting.isSending}>
-              {meeting.isSending ? '보내는 중…' : '쪽지 남기기'}
+              {sampleSite ? '입력 내용 확인하기' : meeting.isSending ? '보내는 중…' : '일정 문의 보내기'}
             </Button>
           </form>
         )}

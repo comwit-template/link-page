@@ -273,3 +273,35 @@
     transition: none;
   }
 }
+
+.name:has(.action) {
+  font-size: clamp(12px, 4.15cqw, 16px);
+}
+.name:has(.action) .job {
+  font-size: 1.12em;
+  font-weight: 620;
+}
+.name:has(.action) .title {
+  font-size: min(calc(89cqw / var(--tall)), 41cqw);
+}
+.name:has(.action) .lines {
+  max-width: 54cqw;
+  max-height: 42cqw;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+@container (min-aspect-ratio: 1 / 1) {
+  .name:has(.action) {
+    font-size: clamp(12px, 1.72cqw, 17px);
+  }
+  .name:has(.action) .title {
+    top: 10cqw;
+    bottom: auto;
+    font-size: min(calc(90.5cqw / var(--wide)), 19cqw);
+  }
+  .name:has(.action) .lines {
+    max-width: 70cqw;
+    max-height: 7cqw;
+    gap: 2em;
+  }
+}

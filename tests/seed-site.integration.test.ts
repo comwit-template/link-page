@@ -60,3 +60,19 @@ it('다시 실행해도 주인이 고친 것을 그대로 둔다', async () => {
   expect(await seedSite(photos())).toEqual({ siteKept: true })
   expect((await siteRepository.find())!.mark).toBe('My Card')
 })
+
+it('인사 카드에 사진을 등록하고 지워도 제목과 글은 남는다', async () => {
+  await seedSite(photos())
+  const site = (await siteRepository.find())!
+  const note = async () => (await card.find(''))!.sheets.find((sheet) => sheet.kind === 'note')
+  expect(await note()).toMatchObject({ photo: null })
+  const original = site.faces[0].note
+  for (const photo of [site.works.items[0].photo, null]) {
+    const next = { ...original, photo }
+    await siteRepository.save({
+      ...site,
+      faces: site.faces.map((face, index) => (index === 0 ? { ...face, note: next } : face)),
+    })
+    expect(await note()).toMatchObject(next)
+  }
+})

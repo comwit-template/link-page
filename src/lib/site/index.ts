@@ -168,9 +168,9 @@ export const meetingSchema = z.object({
   contact: z
     .string()
     .trim()
-    .min(5, '답을 받을 전화번호나 메일을 적어 주세요.')
+    .min(5, '답변받을 전화번호나 이메일을 입력해 주세요.')
     .max(60, '연락처는 60자까지 쓸 수 있어요.'),
-  memo: z.string().trim().max(200, '하고 싶은 이야기는 200자까지 쓸 수 있어요.'),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  memo: z.string().trim().max(200, '문의 내용은 200자까지 입력할 수 있습니다.'),
+  agreed: z.literal(true, '개인정보 수집에 동의해 주세요.'),
 })
 export type MeetingInput = z.infer<typeof meetingSchema>

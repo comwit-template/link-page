@@ -25,15 +25,15 @@ export const Turned: Story = {
   name: '뒷면',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click((await canvas.findAllByRole('button', { name: '뒤집어서 연락처 저장' }))[0])
-    await expect(await canvas.findByRole('link', { name: '연락처 저장' })).toHaveAttribute(
+    await userEvent.click((await canvas.findAllByRole('button', { name: '명함 QR 보기' }))[0])
+    await expect((await canvas.findAllByRole('link', { name: '연락처 저장' }))[0]).toHaveAttribute(
       'href',
       `/${first.slug}/contact.vcf`,
     )
   },
 }
 export const OnlyMeeting: Story = {
-  name: '약속 쪽지 남기기',
+  name: '일정 문의 보내기',
   beforeEach: () => {
     const face = { ...first, cards: first.cards.map((item) => ({ ...item, on: item.kind === 'meet' })) }
     card.find.mockResolvedValue(viewFace(content, face))
@@ -42,13 +42,13 @@ export const OnlyMeeting: Story = {
     const canvas = within(canvasElement)
     const page = within(canvasElement.ownerDocument.body)
     await userEvent.click(await canvas.findByRole('button', { name: new RegExp(content.meet.modes[0].name) }))
-    await userEvent.click(await page.findByRole('button', { name: '쪽지 남기기' }))
+    await userEvent.click(await page.findByRole('button', { name: '일정 문의 보내기' }))
     await expect(meeting.send).not.toHaveBeenCalled()
     await userEvent.type(page.getByRole('textbox', { name: /이름/ }), '한지우')
-    await userEvent.type(page.getByRole('textbox', { name: /전화번호나 메일/ }), 'jiwoo@example.com')
+    await userEvent.type(page.getByRole('textbox', { name: /전화번호나 이메일/ }), 'jiwoo@example.com')
     await userEvent.click(page.getByRole('checkbox'))
-    await userEvent.click(page.getByRole('button', { name: '쪽지 남기기' }))
-    await expect(await page.findByRole('status')).toHaveTextContent('쪽지를 남겼어요')
+    await userEvent.click(page.getByRole('button', { name: '일정 문의 보내기' }))
+    await expect(await page.findByRole('status')).toHaveTextContent('일정 문의를 보냈습니다')
     await expect(meeting.send).toHaveBeenCalledWith(expect.objectContaining({ name: '한지우', mode: 0 }))
   },
 }

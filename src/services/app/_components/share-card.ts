@@ -11,7 +11,7 @@ export async function shareCard(card: CardPage) {
     const done = await navigator.share({ title: fullTitle(card.title), url }).then(() => true, closed)
     if (done) return
   }
-  await copyText(url, '주소를 복사했어요.')
+  await copyText(url, '명함 링크를 복사했습니다.')
 }
 
 /** 주소 대신 연락처 파일을 보낸다. 인터넷이 없어도 가까운 기기로 보낼 수 있다. */

@@ -13,15 +13,8 @@
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
-.sample {
-  flex-basis: 100%;
-}
 @media (min-width: 700px) {
   .footer {
     padding-inline: 44px;
-  }
-  .sample {
-    flex-basis: auto;
-    margin-left: auto;
   }
 }

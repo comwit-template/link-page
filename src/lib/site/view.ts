@@ -66,7 +66,7 @@ function contactOf(kind: ContactKind, contacts: SiteContent['contacts']): Contac
 function sheetOf(kind: CardKind, content: SiteContent, face: Face): Sheet | null {
   switch (kind) {
     case 'note':
-      return face.note.title || face.note.body ? { kind, ...face.note } : null
+      return face.note.title || face.note.body || face.note.photo ? { kind, ...face.note } : null
     case 'works':
       return content.works.items.length ? { kind, ...content.works } : null
     case 'shop':

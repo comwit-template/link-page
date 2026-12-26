@@ -11,8 +11,8 @@ export function NoCard() {
       <PaperCard edge="#e2421c" type="clarendon" className={styles.card}>
         <div className={styles.body}>
           <Pressed className={styles.word}>Oh no</Pressed>
-          <h1>없는 명함이에요</h1>
-          <p>주소가 바뀌었을 수 있어요. 건네준 분에게 다시 물어봐 주세요.</p>
+          <h1>명함을 찾을 수 없습니다</h1>
+          <p>명함을 건넨 분에게 최신 링크를 요청해 주세요.</p>
           <Link href="/">첫 화면으로</Link>
         </div>
       </PaperCard>

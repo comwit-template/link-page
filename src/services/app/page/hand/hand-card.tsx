@@ -31,8 +31,8 @@ export function HandCard({ card }: { card: CardPage }) {
       </PaperCard>
       <p className={styles.reach}>
         {card.listed
-          ? '첫 화면에서 고를 수 있고 검색에도 나와요.'
-          : '검색에는 나오지 않아요. 주소를 아는 사람은 누구나 볼 수 있어요.'}
+          ? '첫 화면에 공개하며 검색 결과에도 나올 수 있습니다.'
+          : '첫 화면에는 표시하지 않습니다. 링크를 아는 사람은 누구나 볼 수 있습니다.'}
       </p>
     </>
   )

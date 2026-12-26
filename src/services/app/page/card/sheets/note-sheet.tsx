@@ -1,7 +1,6 @@
 'use client'
 
-import { Pressed } from '@/lib/components/paper-card'
-import { siteCopy, type SheetOf } from '@/lib/site'
+import type { SheetOf } from '@/lib/site'
 import { Photo } from './photo'
 import styles from './sheets.module.css'
 
@@ -11,9 +10,7 @@ export function NoteSheet({ sheet }: { sheet: SheetOf<'note'> }) {
       {sheet.photo ? (
         <Photo photo={sheet.photo} alt="" className={styles.portrait} />
       ) : (
-        <Pressed className={styles.word} aria-hidden="true">
-          {siteCopy.pressed.note}
-        </Pressed>
+        <span className={styles.portrait} aria-hidden="true" />
       )}
       <div className={styles.letter}>
         {sheet.title ? <h2>{sheet.title}</h2> : null}

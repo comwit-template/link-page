@@ -63,19 +63,19 @@ it('쪽지를 남기면 관리자에 고른 방법과 요일이 보이고, 답�
 })
 
 it('약속 카드를 끄거나 쉬는 요일이거나 예약 주소를 쓰면 받지 않는다', async () => {
-  await expect(meeting.send({ ...input, day: shutDay })).rejects.toThrow('쉬어요')
-  await expect(meeting.send({ ...input, slug: 'no-such-card' })).rejects.toThrow('받지 않아요')
+  await expect(meeting.send({ ...input, day: shutDay })).rejects.toThrow('해당 요일')
+  await expect(meeting.send({ ...input, slug: 'no-such-card' })).rejects.toThrow('받지 않습니다')
   await expect(meeting.send({ ...input, name: '' })).rejects.toThrow('이름')
   await siteRepository.save({ ...content, meet: { ...content.meet, url: 'https://example.com/book' } })
-  await expect(meeting.send(input)).rejects.toThrow('받지 않아요')
+  await expect(meeting.send(input)).rejects.toThrow('받지 않습니다')
   await siteRepository.save({
     ...content,
     faces: content.faces.map((face) => ({ ...face, cards: face.cards.map((item) => ({ ...item, on: item.kind !== 'meet' })) })),
   })
-  await expect(meeting.send(input)).rejects.toThrow('받지 않아요')
+  await expect(meeting.send(input)).rejects.toThrow('받지 않습니다')
   vi.spyOn(meetingRepository, 'countSince').mockResolvedValue(40)
   await siteRepository.save(content)
-  await expect(meeting.send(input)).rejects.toThrow('몰렸어요')
+  await expect(meeting.send(input)).rejects.toThrow('문의가 많아')
   expect((await list()).total).toBe(0)
 })
 
